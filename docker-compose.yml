@@ -1,0 +1,7 @@
+services:
+  toko-app:
+    build: .
+    container_name: toko-app
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
