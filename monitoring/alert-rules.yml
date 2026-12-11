@@ -1,0 +1,22 @@
+groups:
+  - name: toko-app
+    rules:
+      - alert: ErrorRateTinggi
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[1m]))
+          / sum(rate(http_requests_total[1m])) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Error rate di atas 5% selama 2 menit"
+
+      - alert: LatensiP95Tinggi
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[1m])) by (le)) > 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latensi p95 di atas 2 detik selama 2 menit"
